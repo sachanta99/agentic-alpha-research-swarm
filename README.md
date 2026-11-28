@@ -72,12 +72,22 @@ thesis, the auditor's challenge and the memo, all through schema-constrained (Py
 ### Live data
 
 Clone and configure [fin-edgar-mcp-server](https://github.com/sachanta99/fin-edgar-mcp-server)
-(its `.env` holds the FRED key and SEC contact), then:
+(its `.env` holds the FRED key and SEC contact) **next to this repo**, then run without
+`--offline`:
+
+```text
+projects/
+  agentic-alpha-research-swarm/   <- run from here
+  fin-edgar-mcp-server/           <- found automatically
+```
 
 ```bash
-export FIN_EDGAR_DIR=/path/to/fin-edgar-mcp-server   # PowerShell: $env:FIN_EDGAR_DIR="C:/path/..."
 uv run alpha-swarm research NVDA
 ```
+
+If fin-edgar lives elsewhere, set `FIN_EDGAR_DIR=/path/to/fin-edgar-mcp-server` in `.env` (or
+the environment). Without it, live mode stops before the run with a clear message, and the web
+UI warns in the sidebar.
 
 The swarm starts fin-edgar over stdio exactly as Claude Desktop does
 (`uv --directory … run --env-file … fin-edgar-mcp`) and talks to it with the MCP Python SDK.
@@ -147,7 +157,7 @@ scripts/record_fixture.py   re-record fixtures from a live fin-edgar
 ## Development
 
 ```bash
-uv run pytest            # 55 offline tests, about 2 s
+uv run pytest            # 56 offline tests, about 2 s
 uv run pytest -m live    # live MCP + Yahoo run (needs FIN_EDGAR_DIR and network)
 uv run ruff check . && uv run ruff format --check . && uv run mypy
 ```
