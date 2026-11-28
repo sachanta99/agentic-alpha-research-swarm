@@ -16,7 +16,7 @@ from datetime import date
 
 from ..fmt import eval_expr, expr_names, fmt
 from ..guard import GuardContext, check_text
-from ..llm import LLM, SHARED_RULES
+from ..llm import LLM, SHARED_RULES, describe_error
 from ..models import (
     AuditReport,
     Counterpoint,
@@ -367,17 +367,22 @@ def run_audit(bundle: DataBundle, quant: QuantReport, llm: LLM | None, as_of: da
         )
 
     challenge, author = None, "template"
+    errors: list[str] = []
     if llm is not None:
         try:
             candidate = llm_challenge(llm, bundle, quant, flags, failed)
             texts = [r.reason for r in candidate.reviews] + [
                 c.claim for c in candidate.counterpoints
             ]
-            if not any(check_text(t, "challenge", ctx) for t in texts) and len(
-                candidate.reviews
-            ) == len(quant.thesis.points):
+            issues = [i for t in texts for i in check_text(t, "challenge", ctx)]
+            if issues:
+                errors.append(f"challenge rejected by the number guard: {issues[0].detail}")
+            elif len(candidate.reviews) != len(quant.thesis.points):
+                errors.append("challenge rejected: it did not review every thesis point")
+            else:
                 challenge, author = candidate, llm.name
-        except Exception:
+        except Exception as exc:
+            errors.append(f"challenge: {describe_error(exc)}")
             challenge = None
     if challenge is None:
         challenge = template_challenge(quant, flags, failed, point_issues)
@@ -388,6 +393,7 @@ def run_audit(bundle: DataBundle, quant: QuantReport, llm: LLM | None, as_of: da
         flags=flags,
         challenge=challenge,
         challenge_author=author,
+        llm_errors=errors,
         send_back=[] if last_pass else sorted(failed),
         unverified=sorted(failed) if last_pass else [],
     )

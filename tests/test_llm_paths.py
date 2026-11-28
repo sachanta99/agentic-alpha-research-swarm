@@ -153,3 +153,27 @@ async def test_memo_cannot_cite_unverified_metric(aapl):
     assert memo.author == "template"
     assert any(x.kind == "unverified_citation" for x in memo.guard_issues_fixed)
     assert f"| {roe.id} | Return on equity | excluded |" in memo.markdown
+
+
+async def test_model_failures_are_recorded_not_swallowed(aapl):
+    llm = FakeLLM(
+        {
+            BullThesis: [RuntimeError("thesis down")],
+            ThesisChallenge: [RuntimeError("challenge down")],
+            MemoDraft: [RuntimeError("memo down")],
+        }
+    )
+    quant = run_quant(aapl, llm, 1)
+    audit = run_audit(aapl, quant, llm, as_of())
+    memo = write_memo(aapl, quant, audit, llm)
+    assert quant.thesis_author == "template" and "thesis down" in quant.llm_errors[0]
+    assert "challenge down" in audit.llm_errors[0]
+    assert "memo down" in memo.llm_errors[0] and memo.author == "template"
+    assert "Model calls that failed or were rejected" in memo.markdown
+
+
+def test_describe_error_redacts_keys():
+    from alpha_swarm.llm import describe_error
+
+    msg = describe_error(ValueError("bad key sk-ant-api03-abcDEF_123-xyz\nmore"))
+    assert "sk-***" in msg and "abcDEF" not in msg and "\n" not in msg

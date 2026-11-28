@@ -16,7 +16,11 @@ class LLM(Protocol):
 
 
 class AnthropicLLM:
-    """Claude via langchain-anthropic, temperature 0, schema-constrained output."""
+    """Claude via langchain-anthropic with JSON-schema-constrained output.
+
+    Temperature is left at the model default: current Claude models reject other values.
+    Determinism comes from the pipeline instead (numbers from code, guard on every figure).
+    """
 
     def __init__(self, api_key: str, model: str, max_tokens: int = 4096) -> None:
         from langchain_anthropic import ChatAnthropic
@@ -26,17 +30,24 @@ class AnthropicLLM:
         self._chat = ChatAnthropic(  # type: ignore[call-arg]
             model=model,
             api_key=SecretStr(api_key),
-            temperature=0,
             max_tokens=max_tokens,
             max_retries=2,
         )
 
     def structured(self, system: str, prompt: str, schema: type[T]) -> T:
-        runnable = self._chat.with_structured_output(schema)
+        runnable = self._chat.with_structured_output(schema, method="json_schema")
         out = runnable.invoke([("system", system), ("human", prompt)])
         if isinstance(out, schema):
             return out
         return schema.model_validate(out)
+
+
+def describe_error(exc: BaseException) -> str:
+    """Short, log-safe description of a model failure (never includes the API key)."""
+    import re
+
+    text = re.sub(r"sk-[A-Za-z0-9_\-]+", "sk-***", str(exc)).replace("\n", " ")
+    return f"{type(exc).__name__}: {text[:240]}"
 
 
 SHARED_RULES = """\
