@@ -25,6 +25,13 @@ def load_dotenv(path: Path = Path(".env")) -> None:
         os.environ.setdefault(key, value)
 
 
+def find_sibling_fin_edgar(start: Path | None = None) -> Path | None:
+    """A fin-edgar-mcp-server clone next to the working directory, if there is one."""
+    base = (start or Path.cwd()).resolve()
+    candidate = base.parent / "fin-edgar-mcp-server"
+    return candidate if (candidate / "pyproject.toml").is_file() else None
+
+
 @dataclass(frozen=True)
 class Settings:
     anthropic_api_key: str | None = None
@@ -42,7 +49,7 @@ class Settings:
         return cls(
             anthropic_api_key=key,
             model=(os.environ.get("ALPHA_SWARM_MODEL") or DEFAULT_MODEL).strip(),
-            fin_edgar_dir=Path(fin_dir).expanduser() if fin_dir else None,
+            fin_edgar_dir=Path(fin_dir).expanduser() if fin_dir else find_sibling_fin_edgar(),
             uv_path=shutil.which("uv") or "uv",
         )
 
@@ -50,10 +57,14 @@ class Settings:
         """How to start fin-edgar-mcp-server over stdio, mirroring its Claude Desktop config."""
         if self.fin_edgar_dir is None:
             raise RuntimeError(
-                "FIN_EDGAR_DIR is not set. Point it at your fin-edgar-mcp-server clone, "
-                "or run with --offline."
+                "Live mode needs fin-edgar-mcp-server. Set FIN_EDGAR_DIR (in .env or the "
+                "environment) to your clone, or clone it next to this repo; or use offline mode."
             )
         d = self.fin_edgar_dir.resolve()
+        if not (d / "pyproject.toml").is_file():
+            raise RuntimeError(
+                f"FIN_EDGAR_DIR={d} does not look like a fin-edgar-mcp-server clone."
+            )
         args = ["--directory", d.as_posix(), "run"]
         env_file = d / ".env"
         if env_file.is_file():

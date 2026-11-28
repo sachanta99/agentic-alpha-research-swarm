@@ -98,20 +98,39 @@ def test_fixtures_hold_no_secrets():
 
 
 def test_settings(monkeypatch, tmp_path):
-    monkeypatch.chdir(tmp_path)
+    work = tmp_path / "swarm"
+    work.mkdir()
+    monkeypatch.chdir(work)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "paste-your-key-here")
     monkeypatch.delenv("FIN_EDGAR_DIR", raising=False)
     s = Settings.from_env()
-    assert s.anthropic_api_key is None
+    assert s.anthropic_api_key is None and s.fin_edgar_dir is None
     with pytest.raises(RuntimeError, match="FIN_EDGAR_DIR"):
         s.fin_edgar_command()
+    with pytest.raises(RuntimeError, match="FIN_EDGAR_DIR"):
+        make_deps("AAPL", offline=False, settings=s, use_llm=False)  # fails before the run
+
     fin = tmp_path / "fin"
     fin.mkdir()
-    (fin / ".env").write_text("FRED_API_KEY=x\n")
     monkeypatch.setenv("FIN_EDGAR_DIR", str(fin))
+    with pytest.raises(RuntimeError, match="does not look like"):
+        Settings.from_env().fin_edgar_command()
+    (fin / "pyproject.toml").write_text("[project]\n")
+    (fin / ".env").write_text("FRED_API_KEY=x\n")
     _, args = Settings.from_env().fin_edgar_command()
     assert args[-3:-1] == ["--env-file", (fin / ".env").resolve().as_posix()]
     assert args[-1] == "fin-edgar-mcp"
+
+
+def test_fin_edgar_clone_next_to_repo_is_found(monkeypatch, tmp_path):
+    work = tmp_path / "agentic-alpha-research-swarm"
+    sibling = tmp_path / "fin-edgar-mcp-server"
+    work.mkdir()
+    sibling.mkdir()
+    (sibling / "pyproject.toml").write_text("[project]\n")
+    monkeypatch.chdir(work)
+    monkeypatch.delenv("FIN_EDGAR_DIR", raising=False)
+    assert Settings.from_env().fin_edgar_dir == sibling.resolve()
 
 
 def test_dotenv_loader_does_not_override(monkeypatch, tmp_path):
