@@ -46,6 +46,7 @@ def make_deps(ticker: str, *, offline: bool, settings: Settings, use_llm: bool =
             llm=llm,
             as_of=date.fromisoformat(recorded.meta.get("as_of", "2026-11-27")),
         )
+    settings.fin_edgar_command()  # fail now, with a clear message, not mid-run
     return Deps(
         tools=lambda: open_fin_edgar(settings),
         market=YFinanceMarket(),

@@ -37,6 +37,14 @@ with st.sidebar:
         "Data", ["Offline (recorded)", "Live"], help="Live needs FIN_EDGAR_DIR and network."
     )
     offline = mode.startswith("Offline")
+    if not offline:
+        if settings.fin_edgar_dir is None:
+            st.warning(
+                "Live mode needs fin-edgar-mcp-server: set FIN_EDGAR_DIR in .env, or clone it "
+                "next to this repo."
+            )
+        else:
+            st.caption(f"fin-edgar: {settings.fin_edgar_dir}")
     if offline:
         ticker = st.selectbox("Ticker", available_fixtures())
     else:
