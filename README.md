@@ -21,6 +21,8 @@ flowchart LR
   memo --> out([cited memo + audit trail])
 ```
 
+![The Streamlit app after an offline AAPL run: the agent graph with all four agents done, a per-agent log, summary metrics (research view neutral, 16/16 metrics verified, 4 auditor flags, 0 guard rejections) and the start of the cited memo](docs/ui-overview.png)
+
 ## The four agents
 
 | Agent | What it does | Model? |
@@ -72,12 +74,22 @@ thesis, the auditor's challenge and the memo, all through schema-constrained (Py
 ### Live data
 
 Clone and configure [fin-edgar-mcp-server](https://github.com/sachanta99/fin-edgar-mcp-server)
-(its `.env` holds the FRED key and SEC contact), then:
+(its `.env` holds the FRED key and SEC contact) **next to this repo**, then run without
+`--offline`:
+
+```text
+projects/
+  agentic-alpha-research-swarm/   <- run from here
+  fin-edgar-mcp-server/           <- found automatically
+```
 
 ```bash
-export FIN_EDGAR_DIR=/path/to/fin-edgar-mcp-server   # PowerShell: $env:FIN_EDGAR_DIR="C:/path/..."
 uv run alpha-swarm research NVDA
 ```
+
+If fin-edgar lives elsewhere, set `FIN_EDGAR_DIR=/path/to/fin-edgar-mcp-server` in `.env` (or
+the environment). Without it, live mode stops before the run with a clear message, and the web
+UI warns in the sidebar.
 
 The swarm starts fin-edgar over stdio exactly as Claude Desktop does
 (`uv --directory … run --env-file … fin-edgar-mcp`) and talks to it with the MCP Python SDK.
@@ -93,7 +105,11 @@ amber = running, including loops back to the quant agent). Tabs show the memo, t
 formulas and verification status, the auditor's flags and thesis review, the evidence with
 source links, and the full trace.
 
+![The Auditor tab for Intel: flags (net loss, falling revenue, earnings yield below the 10-year Treasury, restatement, data gap), the bull-thesis review, and the verification table showing each metric's reported and recomputed values](docs/ui-auditor.png)
+
 ## Output
+
+![CLI run for INTC: one line per agent, ending with research view cautious and the paths of the memo and audit trail](docs/cli.png)
 
 Each run writes `runs/<TICKER>-<timestamp>/`:
 
@@ -147,7 +163,7 @@ scripts/record_fixture.py   re-record fixtures from a live fin-edgar
 ## Development
 
 ```bash
-uv run pytest            # 55 offline tests, about 2 s
+uv run pytest            # 56 offline tests, about 2 s
 uv run pytest -m live    # live MCP + Yahoo run (needs FIN_EDGAR_DIR and network)
 uv run ruff check . && uv run ruff format --check . && uv run mypy
 ```
