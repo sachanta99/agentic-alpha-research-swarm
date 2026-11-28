@@ -9,7 +9,7 @@ import math
 from collections.abc import Callable
 
 from ..fmt import eval_expr, fmt
-from ..llm import LLM, SHARED_RULES
+from ..llm import LLM, SHARED_RULES, describe_error
 from ..models import BullThesis, DataBundle, Evidence, QuantMetric, QuantReport, ThesisPoint
 
 TRADING_DAYS = 252
@@ -345,14 +345,20 @@ def run_quant(
         metrics = hook(metrics, pass_number)
     author = "template"
     thesis = None
+    errors: list[str] = []
     if llm is not None:
         try:
             thesis = llm_thesis(llm, bundle, metrics)
             author = llm.name
-        except Exception:  # model or network failure: fall back, the auditor still runs
+        except Exception as exc:  # model or network failure: fall back, the auditor still runs
+            errors.append(f"thesis: {describe_error(exc)}")
             thesis = None
     if thesis is None:
         thesis = template_thesis(bundle, metrics)
     return QuantReport(
-        metrics=metrics, thesis=thesis, pass_number=pass_number, thesis_author=author
+        metrics=metrics,
+        thesis=thesis,
+        pass_number=pass_number,
+        thesis_author=author,
+        llm_errors=errors,
     )
