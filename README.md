@@ -21,6 +21,8 @@ flowchart LR
   memo --> out([cited memo + audit trail])
 ```
 
+![The Streamlit app after an offline AAPL run: the agent graph with all four agents done, a per-agent log, summary metrics (research view neutral, 16/16 metrics verified, 4 auditor flags, 0 guard rejections) and the start of the cited memo](docs/ui-overview.png)
+
 ## The four agents
 
 | Agent | What it does | Model? |
@@ -103,7 +105,11 @@ amber = running, including loops back to the quant agent). Tabs show the memo, t
 formulas and verification status, the auditor's flags and thesis review, the evidence with
 source links, and the full trace.
 
+![The Auditor tab for Intel: flags (net loss, falling revenue, earnings yield below the 10-year Treasury, restatement, data gap), the bull-thesis review, and the verification table showing each metric's reported and recomputed values](docs/ui-auditor.png)
+
 ## Output
+
+![CLI run for INTC: one line per agent, ending with research view cautious and the paths of the memo and audit trail](docs/cli.png)
 
 Each run writes `runs/<TICKER>-<timestamp>/`:
 

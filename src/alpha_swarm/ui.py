@@ -18,7 +18,7 @@ from alpha_swarm.sources import SourceError, available_fixtures
 MERMAID_JS = "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs"
 
 
-def render_mermaid(code: str, height: int = 230) -> None:
+def render_mermaid(code: str, height: int = 150) -> None:
     components.html(
         f'<pre class="mermaid" style="margin:0">{html.escape(code)}</pre>'
         f'<script type="module">import mermaid from "{MERMAID_JS}";'
@@ -121,7 +121,7 @@ if state:
     with tabs[2]:
         st.subheader("Flags")
         for f in audit.flags:
-            st.write(f"**{f.severity}** · {f.category}: {f.finding}")
+            st.write(f"**{f.severity}** · {f.category.replace('_', ' ')}: {f.finding}")
         st.subheader("Bull thesis review")
         for r in audit.challenge.reviews:
             st.write(f"**{r.verdict}** · {quant.thesis.points[r.point_index].claim} — {r.reason}")
