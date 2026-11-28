@@ -86,8 +86,12 @@ def build_graph(deps: Deps) -> Any:
                     t0,
                     started,
                     f"pass {pass_number}: {computed}/{len(report.metrics)} metrics computed; "
-                    f"thesis by {report.thesis_author}",
+                    f"thesis by {report.thesis_author}"
+                    + (
+                        f" (model failed: {report.llm_errors[0][:90]})" if report.llm_errors else ""
+                    ),
                     pass_number=pass_number,
+                    llm_errors=report.llm_errors,
                     recompute_requested=state["audit"].send_back if state.get("audit") else [],
                 )
             ],
@@ -110,6 +114,7 @@ def build_graph(deps: Deps) -> Any:
                     failed=failed,
                     send_back=report.send_back,
                     challenge_author=report.challenge_author,
+                    llm_errors=report.llm_errors,
                 )
             ],
         }
@@ -127,6 +132,7 @@ def build_graph(deps: Deps) -> Any:
                     f"stance {memo.draft.stance}; by {memo.author} in {memo.attempts} attempt(s); "
                     f"guard caught {len(memo.guard_issues_fixed)} issue(s)",
                     guard_issues=[i.model_dump() for i in memo.guard_issues_fixed],
+                    llm_errors=memo.llm_errors,
                 )
             ],
         }

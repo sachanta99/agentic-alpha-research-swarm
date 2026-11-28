@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from ..fmt import fmt
 from ..guard import GuardContext, check_text
-from ..llm import LLM, SHARED_RULES
+from ..llm import LLM, SHARED_RULES, describe_error
 from ..models import (
     AuditReport,
     DataBundle,
@@ -273,6 +273,7 @@ def guard_draft(draft: MemoDraft, ctx: GuardContext) -> list[GuardIssue]:
 def write_memo(bundle: DataBundle, quant: QuantReport, audit: AuditReport, llm: LLM | None) -> Memo:
     ctx = GuardContext.build(bundle, quant, verified=audit.verified_ids)
     caught: list[GuardIssue] = []
+    errors: list[str] = []
     attempts = 0
     if llm is not None:
         feedback: list[GuardIssue] = []
@@ -280,12 +281,17 @@ def write_memo(bundle: DataBundle, quant: QuantReport, audit: AuditReport, llm: 
             attempts += 1
             try:
                 draft = llm_memo(llm, bundle, quant, audit, feedback)
-            except Exception:
+            except Exception as exc:
+                errors.append(f"memo: {describe_error(exc)}")
                 break
             issues = guard_draft(draft, ctx)
             if not issues:
                 memo = Memo(
-                    draft=draft, author=llm.name, attempts=attempts, guard_issues_fixed=caught
+                    draft=draft,
+                    author=llm.name,
+                    attempts=attempts,
+                    guard_issues_fixed=caught,
+                    llm_errors=errors,
                 )
                 memo.markdown = render_markdown(memo, bundle, quant, audit)
                 return memo
@@ -295,7 +301,13 @@ def write_memo(bundle: DataBundle, quant: QuantReport, audit: AuditReport, llm: 
     leftover = guard_draft(draft, ctx)
     if leftover:  # the template must always pass; fail loudly in tests if it does not
         raise AssertionError(f"Template memo failed the number guard: {leftover}")
-    memo = Memo(draft=draft, author="template", attempts=attempts + 1, guard_issues_fixed=caught)
+    memo = Memo(
+        draft=draft,
+        author="template",
+        attempts=attempts + 1,
+        guard_issues_fixed=caught,
+        llm_errors=errors,
+    )
     memo.markdown = render_markdown(memo, bundle, quant, audit)
     return memo
 
@@ -367,6 +379,10 @@ def render_markdown(memo: Memo, bundle: DataBundle, quant: QuantReport, audit: A
         f"challenge by {audit.challenge_author}.",
         f"- Memo Synthesizer: written by {memo.author} in {memo.attempts} attempt(s); "
         f"the number guard rejected {len(memo.guard_issues_fixed)} issue(s) in earlier drafts.",
-        "",
     ]
+    model_errors = quant.llm_errors + audit.llm_errors + memo.llm_errors
+    if model_errors:
+        out.append("- Model calls that failed or were rejected (deterministic fallbacks used):")
+        out += [f"  - {_md_cell(e)}" for e in model_errors]
+    out.append("")
     return "\n".join(out)

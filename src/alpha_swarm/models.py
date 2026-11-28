@@ -103,6 +103,7 @@ class QuantReport(BaseModel):
     thesis: BullThesis
     pass_number: int = 1
     thesis_author: str = "template"
+    llm_errors: list[str] = Field(default_factory=list, description="Model failures, if any.")
 
     def by_id(self, mid: str) -> QuantMetric | None:
         return next((m for m in self.metrics if m.id == mid), None)
@@ -152,6 +153,7 @@ class AuditReport(BaseModel):
     flags: list[RiskFlag]
     challenge: ThesisChallenge
     challenge_author: str = "template"
+    llm_errors: list[str] = Field(default_factory=list, description="Model failures, if any.")
     send_back: list[str] = Field(
         default_factory=list, description="Metric ids the quant agent must recompute."
     )
@@ -186,6 +188,7 @@ class Memo(BaseModel):
     draft: MemoDraft
     author: str
     attempts: int
+    llm_errors: list[str] = Field(default_factory=list, description="Model failures, if any.")
     guard_issues_fixed: list[GuardIssue] = Field(
         default_factory=list, description="Issues the guard caught in rejected drafts."
     )
