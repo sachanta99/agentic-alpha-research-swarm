@@ -1,0 +1,32 @@
+[project]
+name = "alpha-swarm"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "sachanta99", email = "s_achanta@yahoo.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "langchain-anthropic>=1.7.13",
+    "langchain-mcp-adapters>=0.3.2",
+    "langgraph>=1.2.24",
+    "pydantic>=2.14.4",
+    "streamlit>=1.67.0",
+    "yfinance>=1.8.0",
+]
+
+[project.scripts]
+alpha-swarm = "alpha_swarm:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
