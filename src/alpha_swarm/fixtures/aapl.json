@@ -1,0 +1,1029 @@
+{
+ "meta": {
+  "ticker": "AAPL",
+  "as_of": "2026-11-27",
+  "recorded_at": "2026-11-28T00:58:18+00:00",
+  "source": "fin-edgar-mcp-server (SEC EDGAR, FRED); quote from Yahoo Finance",
+  "quote": {
+   "price": 358.54,
+   "as_of": "2026-11-27",
+   "market_cap": 5210368658456.359,
+   "shares": 14532182000.0,
+   "currency": "USD"
+  }
+ },
+ "calls": {
+  "get_company_financials {\"company\": \"AAPL\", \"period\": \"annual\", \"years\": 5}": {
+   "result": {
+    "cik": "0000320193",
+    "company_name": "Apple Inc.",
+    "period": "annual",
+    "facts": [
+     {
+      "metric": "revenue",
+      "value": 478834000000.0,
+      "unit": "USD",
+      "fiscal_year": 2026,
+      "fiscal_period": "FY",
+      "period_start": "2025-09-28",
+      "period_end": "2026-09-26",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "revenue",
+      "value": 416161000000.0,
+      "unit": "USD",
+      "fiscal_year": 2025,
+      "fiscal_period": "FY",
+      "period_start": "2024-09-29",
+      "period_end": "2025-09-27",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "revenue",
+      "value": 391035000000.0,
+      "unit": "USD",
+      "fiscal_year": 2024,
+      "fiscal_period": "FY",
+      "period_start": "2023-10-01",
+      "period_end": "2024-09-28",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "revenue",
+      "value": 383285000000.0,
+      "unit": "USD",
+      "fiscal_year": 2023,
+      "fiscal_period": "FY",
+      "period_start": "2022-09-25",
+      "period_end": "2023-09-30",
+      "form": "10-K",
+      "accession_number": "0000320193-25-000079",
+      "filed": "2025-10-31",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/"
+     },
+     {
+      "metric": "revenue",
+      "value": 394328000000.0,
+      "unit": "USD",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "period_start": "2021-09-26",
+      "period_end": "2022-09-24",
+      "form": "10-K",
+      "accession_number": "0000320193-24-000123",
+      "filed": "2024-11-01",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/"
+     },
+     {
+      "metric": "net_income",
+      "value": 132175000000.0,
+      "unit": "USD",
+      "fiscal_year": 2026,
+      "fiscal_period": "FY",
+      "period_start": "2025-09-28",
+      "period_end": "2026-09-26",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:NetIncomeLoss",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "net_income",
+      "value": 112010000000.0,
+      "unit": "USD",
+      "fiscal_year": 2025,
+      "fiscal_period": "FY",
+      "period_start": "2024-09-29",
+      "period_end": "2025-09-27",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:NetIncomeLoss",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "net_income",
+      "value": 93736000000.0,
+      "unit": "USD",
+      "fiscal_year": 2024,
+      "fiscal_period": "FY",
+      "period_start": "2023-10-01",
+      "period_end": "2024-09-28",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:NetIncomeLoss",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "net_income",
+      "value": 96995000000.0,
+      "unit": "USD",
+      "fiscal_year": 2023,
+      "fiscal_period": "FY",
+      "period_start": "2022-09-25",
+      "period_end": "2023-09-30",
+      "form": "10-K",
+      "accession_number": "0000320193-25-000079",
+      "filed": "2025-10-31",
+      "concept": "us-gaap:NetIncomeLoss",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/"
+     },
+     {
+      "metric": "net_income",
+      "value": 99803000000.0,
+      "unit": "USD",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "period_start": "2021-09-26",
+      "period_end": "2022-09-24",
+      "form": "10-K",
+      "accession_number": "0000320193-24-000123",
+      "filed": "2024-11-01",
+      "concept": "us-gaap:NetIncomeLoss",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/"
+     },
+     {
+      "metric": "operating_income",
+      "value": 158063000000.0,
+      "unit": "USD",
+      "fiscal_year": 2026,
+      "fiscal_period": "FY",
+      "period_start": "2025-09-28",
+      "period_end": "2026-09-26",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:OperatingIncomeLoss",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "operating_income",
+      "value": 133050000000.0,
+      "unit": "USD",
+      "fiscal_year": 2025,
+      "fiscal_period": "FY",
+      "period_start": "2024-09-29",
+      "period_end": "2025-09-27",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:OperatingIncomeLoss",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "operating_income",
+      "value": 123216000000.0,
+      "unit": "USD",
+      "fiscal_year": 2024,
+      "fiscal_period": "FY",
+      "period_start": "2023-10-01",
+      "period_end": "2024-09-28",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:OperatingIncomeLoss",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "operating_income",
+      "value": 114301000000.0,
+      "unit": "USD",
+      "fiscal_year": 2023,
+      "fiscal_period": "FY",
+      "period_start": "2022-09-25",
+      "period_end": "2023-09-30",
+      "form": "10-K",
+      "accession_number": "0000320193-25-000079",
+      "filed": "2025-10-31",
+      "concept": "us-gaap:OperatingIncomeLoss",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/"
+     },
+     {
+      "metric": "operating_income",
+      "value": 119437000000.0,
+      "unit": "USD",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "period_start": "2021-09-26",
+      "period_end": "2022-09-24",
+      "form": "10-K",
+      "accession_number": "0000320193-24-000123",
+      "filed": "2024-11-01",
+      "concept": "us-gaap:OperatingIncomeLoss",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/"
+     },
+     {
+      "metric": "eps_diluted",
+      "value": 8.98,
+      "unit": "USD/shares",
+      "fiscal_year": 2026,
+      "fiscal_period": "FY",
+      "period_start": "2025-09-28",
+      "period_end": "2026-09-26",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:EarningsPerShareDiluted",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "eps_diluted",
+      "value": 7.46,
+      "unit": "USD/shares",
+      "fiscal_year": 2025,
+      "fiscal_period": "FY",
+      "period_start": "2024-09-29",
+      "period_end": "2025-09-27",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:EarningsPerShareDiluted",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "eps_diluted",
+      "value": 6.08,
+      "unit": "USD/shares",
+      "fiscal_year": 2024,
+      "fiscal_period": "FY",
+      "period_start": "2023-10-01",
+      "period_end": "2024-09-28",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:EarningsPerShareDiluted",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "eps_diluted",
+      "value": 6.13,
+      "unit": "USD/shares",
+      "fiscal_year": 2023,
+      "fiscal_period": "FY",
+      "period_start": "2022-09-25",
+      "period_end": "2023-09-30",
+      "form": "10-K",
+      "accession_number": "0000320193-25-000079",
+      "filed": "2025-10-31",
+      "concept": "us-gaap:EarningsPerShareDiluted",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/"
+     },
+     {
+      "metric": "eps_diluted",
+      "value": 6.11,
+      "unit": "USD/shares",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "period_start": "2021-09-26",
+      "period_end": "2022-09-24",
+      "form": "10-K",
+      "accession_number": "0000320193-24-000123",
+      "filed": "2024-11-01",
+      "concept": "us-gaap:EarningsPerShareDiluted",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/"
+     },
+     {
+      "metric": "total_assets",
+      "value": 404548000000.0,
+      "unit": "USD",
+      "fiscal_year": 2026,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2026-09-26",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:Assets",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "total_assets",
+      "value": 359241000000.0,
+      "unit": "USD",
+      "fiscal_year": 2025,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2025-09-27",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:Assets",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "total_assets",
+      "value": 364980000000.0,
+      "unit": "USD",
+      "fiscal_year": 2024,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2024-09-28",
+      "form": "10-K",
+      "accession_number": "0000320193-25-000079",
+      "filed": "2025-10-31",
+      "concept": "us-gaap:Assets",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/"
+     },
+     {
+      "metric": "total_assets",
+      "value": 352583000000.0,
+      "unit": "USD",
+      "fiscal_year": 2023,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2023-09-30",
+      "form": "10-K",
+      "accession_number": "0000320193-24-000123",
+      "filed": "2024-11-01",
+      "concept": "us-gaap:Assets",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/"
+     },
+     {
+      "metric": "total_assets",
+      "value": 352755000000.0,
+      "unit": "USD",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2022-09-24",
+      "form": "10-K",
+      "accession_number": "0000320193-23-000106",
+      "filed": "2023-11-03",
+      "concept": "us-gaap:Assets",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/"
+     },
+     {
+      "metric": "total_liabilities",
+      "value": 292455000000.0,
+      "unit": "USD",
+      "fiscal_year": 2026,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2026-09-26",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:Liabilities",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "total_liabilities",
+      "value": 285508000000.0,
+      "unit": "USD",
+      "fiscal_year": 2025,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2025-09-27",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:Liabilities",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "total_liabilities",
+      "value": 308030000000.0,
+      "unit": "USD",
+      "fiscal_year": 2024,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2024-09-28",
+      "form": "10-K",
+      "accession_number": "0000320193-25-000079",
+      "filed": "2025-10-31",
+      "concept": "us-gaap:Liabilities",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/"
+     },
+     {
+      "metric": "total_liabilities",
+      "value": 290437000000.0,
+      "unit": "USD",
+      "fiscal_year": 2023,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2023-09-30",
+      "form": "10-K",
+      "accession_number": "0000320193-24-000123",
+      "filed": "2024-11-01",
+      "concept": "us-gaap:Liabilities",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/"
+     },
+     {
+      "metric": "total_liabilities",
+      "value": 302083000000.0,
+      "unit": "USD",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2022-09-24",
+      "form": "10-K",
+      "accession_number": "0000320193-23-000106",
+      "filed": "2023-11-03",
+      "concept": "us-gaap:Liabilities",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/"
+     },
+     {
+      "metric": "stockholders_equity",
+      "value": 112093000000.0,
+      "unit": "USD",
+      "fiscal_year": 2026,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2026-09-26",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:StockholdersEquity",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "stockholders_equity",
+      "value": 73733000000.0,
+      "unit": "USD",
+      "fiscal_year": 2025,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2025-09-27",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:StockholdersEquity",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "stockholders_equity",
+      "value": 56950000000.0,
+      "unit": "USD",
+      "fiscal_year": 2024,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2024-09-28",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:StockholdersEquity",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "stockholders_equity",
+      "value": 62146000000.0,
+      "unit": "USD",
+      "fiscal_year": 2023,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2023-09-30",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:StockholdersEquity",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "stockholders_equity",
+      "value": 50672000000.0,
+      "unit": "USD",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2022-09-24",
+      "form": "10-K",
+      "accession_number": "0000320193-25-000079",
+      "filed": "2025-10-31",
+      "concept": "us-gaap:StockholdersEquity",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/"
+     },
+     {
+      "metric": "cash_and_equivalents",
+      "value": 36305000000.0,
+      "unit": "USD",
+      "fiscal_year": 2026,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2026-09-26",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "cash_and_equivalents",
+      "value": 35934000000.0,
+      "unit": "USD",
+      "fiscal_year": 2025,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2025-09-27",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "cash_and_equivalents",
+      "value": 29943000000.0,
+      "unit": "USD",
+      "fiscal_year": 2024,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2024-09-28",
+      "form": "10-K",
+      "accession_number": "0000320193-25-000079",
+      "filed": "2025-10-31",
+      "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/"
+     },
+     {
+      "metric": "cash_and_equivalents",
+      "value": 29965000000.0,
+      "unit": "USD",
+      "fiscal_year": 2023,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2023-09-30",
+      "form": "10-K",
+      "accession_number": "0000320193-24-000123",
+      "filed": "2024-11-01",
+      "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/"
+     },
+     {
+      "metric": "cash_and_equivalents",
+      "value": 23646000000.0,
+      "unit": "USD",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "period_start": null,
+      "period_end": "2022-09-24",
+      "form": "10-K",
+      "accession_number": "0000320193-23-000106",
+      "filed": "2023-11-03",
+      "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/"
+     },
+     {
+      "metric": "operating_cash_flow",
+      "value": 145097000000.0,
+      "unit": "USD",
+      "fiscal_year": 2026,
+      "fiscal_period": "FY",
+      "period_start": "2025-09-28",
+      "period_end": "2026-09-26",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "operating_cash_flow",
+      "value": 111482000000.0,
+      "unit": "USD",
+      "fiscal_year": 2025,
+      "fiscal_period": "FY",
+      "period_start": "2024-09-29",
+      "period_end": "2025-09-27",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "operating_cash_flow",
+      "value": 118254000000.0,
+      "unit": "USD",
+      "fiscal_year": 2024,
+      "fiscal_period": "FY",
+      "period_start": "2023-10-01",
+      "period_end": "2024-09-28",
+      "form": "10-K",
+      "accession_number": "0000320193-26-000026",
+      "filed": "2026-11-03",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "metric": "operating_cash_flow",
+      "value": 110543000000.0,
+      "unit": "USD",
+      "fiscal_year": 2023,
+      "fiscal_period": "FY",
+      "period_start": "2022-09-25",
+      "period_end": "2023-09-30",
+      "form": "10-K",
+      "accession_number": "0000320193-25-000079",
+      "filed": "2025-10-31",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/"
+     },
+     {
+      "metric": "operating_cash_flow",
+      "value": 122151000000.0,
+      "unit": "USD",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "period_start": "2021-09-26",
+      "period_end": "2022-09-24",
+      "form": "10-K",
+      "accession_number": "0000320193-24-000123",
+      "filed": "2024-11-01",
+      "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "restated": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/"
+     }
+    ],
+    "missing_metrics": [],
+    "truncated": false,
+    "note": null,
+    "provenance": {
+     "source_urls": [
+      "https://www.sec.gov/files/company_tickers.json",
+      "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json"
+     ],
+     "cache_hit": true,
+     "fetched_at": "2026-11-27T23:03:31.756749Z",
+     "stale": false
+    }
+   }
+  },
+  "search_sec_filings {\"company\": \"AAPL\", \"form_types\": [\"8-K\", \"10-K\", \"10-Q\"], \"limit\": 10}": {
+   "result": {
+    "filings": [
+     {
+      "form": "8-K",
+      "filing_date": "2026-11-09",
+      "report_date": "2026-11-05",
+      "accession_number": "0001140361-26-042798",
+      "company_name": "Apple Inc.",
+      "cik": "0000320193",
+      "description": null,
+      "document_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/ef20085077_8k.htm",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/"
+     },
+     {
+      "form": "10-K",
+      "filing_date": "2026-11-03",
+      "report_date": "2026-09-26",
+      "accession_number": "0000320193-26-000026",
+      "company_name": "Apple Inc.",
+      "cik": "0000320193",
+      "description": "10-K",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/"
+     },
+     {
+      "form": "8-K",
+      "filing_date": "2026-11-02",
+      "report_date": "2026-11-02",
+      "accession_number": "0000320193-26-000024",
+      "company_name": "Apple Inc.",
+      "cik": "0000320193",
+      "description": "8-K",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/aapl-20261102.htm",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/"
+     },
+     {
+      "form": "10-Q",
+      "filing_date": "2026-07-31",
+      "report_date": "2026-06-27",
+      "accession_number": "0000320193-26-000020",
+      "company_name": "Apple Inc.",
+      "cik": "0000320193",
+      "description": "10-Q",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/"
+     },
+     {
+      "form": "8-K",
+      "filing_date": "2026-07-30",
+      "report_date": "2026-07-30",
+      "accession_number": "0000320193-26-000018",
+      "company_name": "Apple Inc.",
+      "cik": "0000320193",
+      "description": "8-K",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000018/aapl-20260730.htm",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000018/"
+     },
+     {
+      "form": "10-Q",
+      "filing_date": "2026-05-01",
+      "report_date": "2026-03-28",
+      "accession_number": "0000320193-26-000013",
+      "company_name": "Apple Inc.",
+      "cik": "0000320193",
+      "description": "10-Q",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/"
+     },
+     {
+      "form": "8-K",
+      "filing_date": "2026-04-30",
+      "report_date": "2026-04-30",
+      "accession_number": "0000320193-26-000011",
+      "company_name": "Apple Inc.",
+      "cik": "0000320193",
+      "description": "8-K",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000011/aapl-20260430.htm",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000011/"
+     },
+     {
+      "form": "8-K",
+      "filing_date": "2026-04-20",
+      "report_date": "2026-04-17",
+      "accession_number": "0001140361-26-015711",
+      "company_name": "Apple Inc.",
+      "cik": "0000320193",
+      "description": "8-K",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126015711/ef20071035_8k.htm",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126015711/"
+     },
+     {
+      "form": "8-K",
+      "filing_date": "2026-02-24",
+      "report_date": "2026-02-24",
+      "accession_number": "0001140361-26-006577",
+      "company_name": "Apple Inc.",
+      "cik": "0000320193",
+      "description": "8-K",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126006577/ef20060722_8k.htm",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126006577/"
+     },
+     {
+      "form": "10-Q",
+      "filing_date": "2026-01-30",
+      "report_date": "2025-12-27",
+      "accession_number": "0000320193-26-000006",
+      "company_name": "Apple Inc.",
+      "cik": "0000320193",
+      "description": "10-Q",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm",
+      "index_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/"
+     }
+    ],
+    "total_matched": 147,
+    "truncated": true,
+    "mode": "company",
+    "provenance": {
+     "source_urls": [
+      "https://www.sec.gov/files/company_tickers.json",
+      "https://data.sec.gov/submissions/CIK0000320193.json"
+     ],
+     "cache_hit": true,
+     "fetched_at": "2026-11-27T23:03:31.756749Z",
+     "stale": false
+    }
+   }
+  },
+  "get_macro_indicator {\"series\": \"10y_treasury\", \"start\": \"2026-10-13\"}": {
+   "result": {
+    "series_id": "DGS10",
+    "title": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Quoted on an Investment Basis",
+    "units": "Percent",
+    "frequency": "Daily",
+    "seasonal_adjustment": "Not Seasonally Adjusted",
+    "last_updated": "2026-11-27 15:16:44-06",
+    "observations": [
+     {
+      "date": "2026-10-13",
+      "value": 5.21
+     },
+     {
+      "date": "2026-10-14",
+      "value": 5.19
+     },
+     {
+      "date": "2026-10-15",
+      "value": 5.1
+     },
+     {
+      "date": "2026-10-16",
+      "value": 5.09
+     },
+     {
+      "date": "2026-10-19",
+      "value": 5.15
+     },
+     {
+      "date": "2026-10-20",
+      "value": 5.12
+     },
+     {
+      "date": "2026-10-21",
+      "value": 5.13
+     },
+     {
+      "date": "2026-10-22",
+      "value": 4.96
+     },
+     {
+      "date": "2026-10-23",
+      "value": 5.0
+     },
+     {
+      "date": "2026-10-26",
+      "value": 5.0
+     },
+     {
+      "date": "2026-10-27",
+      "value": 4.99
+     },
+     {
+      "date": "2026-10-28",
+      "value": 5.05
+     },
+     {
+      "date": "2026-10-29",
+      "value": 4.98
+     },
+     {
+      "date": "2026-10-30",
+      "value": 4.94
+     },
+     {
+      "date": "2026-11-02",
+      "value": 4.91
+     },
+     {
+      "date": "2026-11-03",
+      "value": 4.95
+     },
+     {
+      "date": "2026-11-04",
+      "value": 4.9
+     },
+     {
+      "date": "2026-11-05",
+      "value": 4.84
+     },
+     {
+      "date": "2026-11-06",
+      "value": 4.86
+     },
+     {
+      "date": "2026-11-09",
+      "value": 4.88
+     },
+     {
+      "date": "2026-11-10",
+      "value": 4.98
+     },
+     {
+      "date": "2026-11-11",
+      "value": null
+     },
+     {
+      "date": "2026-11-12",
+      "value": 5.1
+     },
+     {
+      "date": "2026-11-13",
+      "value": 5.15
+     },
+     {
+      "date": "2026-11-16",
+      "value": 5.12
+     },
+     {
+      "date": "2026-11-17",
+      "value": 5.1
+     },
+     {
+      "date": "2026-11-18",
+      "value": 5.07
+     },
+     {
+      "date": "2026-11-19",
+      "value": 5.04
+     },
+     {
+      "date": "2026-11-20",
+      "value": 4.92
+     },
+     {
+      "date": "2026-11-23",
+      "value": 4.92
+     },
+     {
+      "date": "2026-11-24",
+      "value": 4.91
+     },
+     {
+      "date": "2026-11-25",
+      "value": 4.85
+     }
+    ],
+    "truncated": false,
+    "provenance": {
+     "source_urls": [
+      "https://api.stlouisfed.org/fred/series?file_type=json&series_id=DGS10",
+      "https://api.stlouisfed.org/fred/series/observations?file_type=json&observation_start=2026-10-13&series_id=DGS10"
+     ],
+     "cache_hit": true,
+     "fetched_at": "2026-11-28T00:56:10.945764Z",
+     "stale": false
+    }
+   }
+  },
+  "get_macro_indicator {\"series\": \"fed_funds\", \"start\": \"2026-07-30\"}": {
+   "result": {
+    "series_id": "FEDFUNDS",
+    "title": "Federal Funds Effective Rate",
+    "units": "Percent",
+    "frequency": "Monthly",
+    "seasonal_adjustment": "Not Seasonally Adjusted",
+    "last_updated": "2026-11-02 15:16:50-06",
+    "observations": [
+     {
+      "date": "2026-07-01",
+      "value": 3.63
+     },
+     {
+      "date": "2026-08-01",
+      "value": 3.63
+     },
+     {
+      "date": "2026-09-01",
+      "value": 3.75
+     },
+     {
+      "date": "2026-10-01",
+      "value": 3.88
+     }
+    ],
+    "truncated": false,
+    "provenance": {
+     "source_urls": [
+      "https://api.stlouisfed.org/fred/series?file_type=json&series_id=FEDFUNDS",
+      "https://api.stlouisfed.org/fred/series/observations?file_type=json&observation_start=2026-07-30&series_id=FEDFUNDS"
+     ],
+     "cache_hit": true,
+     "fetched_at": "2026-11-28T00:56:11.925441Z",
+     "stale": false
+    }
+   }
+  }
+ }
+}
